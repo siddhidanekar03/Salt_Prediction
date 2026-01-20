@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salt Production Forecast</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🌾 Salt Production Forecast</h1>
+                <p class="subtitle">AI-Powered Predictions for Gujarat Salt Regions</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Section 1: Region Selection -->
+            <section class="section">
+                <h2>Step 1: Select Region</h2>
+                <div class="region-selector">
+                    <select id="regionSelect" onchange="updateRegionInfo()">
+                        <option value="">-- Choose a Region --</option>
+                    </select>
+                    <div id="regionInfo" class="region-info" style="display: none;">
+                        <h3 id="regionName"></h3>
+                        <p id="regionDescription"></p>
+                        <p><strong>Coordinates:</strong> <span id="regionCoords"></span></p>
+                        <p><strong>Salt Type:</strong> <span id="regionSaltType"></span></p>
+                        <p><strong>Focus Area:</strong> <span id="regionFocusArea"></span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Weather Forecast -->
+            <section class="section">
+                <h2>Step 2: Get Weather Forecast</h2>
+                <button id="weatherBtn" onclick="fetchWeather()" class="btn btn-primary" disabled>
+                    Fetch 5-Day Forecast
+                </button>
+                <div id="weatherContent" class="weather-content" style="display: none;">
+                    <div class="weather-summary">
+                        <h3>📋 Forecast Summary</h3>
+                        <p id="forecastSummary"></p>
+                    </div>
+                    <div class="weather-warnings">
+                        <h3>⚠️ Warnings</h3>
+                        <div id="warningsList" class="warnings-list"></div>
+                    </div>
+                    <div class="forecast-days">
+                        <h3>📅 5-Day Breakdown</h3>
+                        <div id="forecastDays" class="days-grid"></div>
+                    </div>
+                </div>
+                <div id="weatherLoading" class="loading" style="display: none;">
+                    <p>Fetching weather data...</p>
+                </div>
+            </section>
+
+            <!-- Section 3: Make Prediction -->
+            <section class="section">
+                <h2>Step 3: Make Production Prediction</h2>
+                <button id="predictBtn" onclick="makePrediction()" class="btn btn-success" disabled>
+                    🤖 Predict Production Change
+                </button>
+                <div id="predictionContent" class="prediction-content" style="display: none;">
+                    <div class="prediction-result">
+                        <div id="predictionBox" class="prediction-box"></div>
+                        <div class="prediction-details">
+                            <h3>Prediction Details</h3>
+                            <p><strong>Region:</strong> <span id="predRegion"></span></p>
+                            <p><strong>Prediction:</strong> <span id="predLabel"></span></p>
+                            <p><strong>Probability:</strong> <span id="predProb"></span></p>
+                            <p><strong>Confidence:</strong> <span id="predConfidence"></span></p>
+                        </div>
+                    </div>
+                    <div class="prediction-reasoning">
+                        <h3>📊 Analysis & Reasoning</h3>
+                        <p id="predReasoning"></p>
+                    </div>
+                </div>
+                <div id="predictionLoading" class="loading" style="display: none;">
+                    <p>Making prediction...</p>
+                </div>
+            </section>
+
+            <!-- Section 4: History -->
+            <section class="section">
+                <h2>Step 4: View Prediction History</h2>
+                <div class="history-controls">
+                    <button onclick="getRegionHistory()" class="btn btn-secondary" id="regionHistoryBtn" disabled>
+                        Region History
+                    </button>
+                    <button onclick="getAllHistory()" class="btn btn-secondary">
+                        All Predictions
+                    </button>
+                </div>
+                <div id="historyContent" class="history-content" style="display: none;">
+                    <h3 id="historyTitle">Prediction History</h3>
+                    <div id="historyList" class="history-list"></div>
+                </div>
+                <div id="historyLoading" class="loading" style="display: none;">
+                    <p>Loading history...</p>
+                </div>
+            </section>
+
+            <!-- API Documentation Link -->
+            <section class="section info-section">
+                <h2>ℹ️ API Information</h2>
+                <div class="info-box">
+                    <p><strong>Backend Status:</strong> <span id="apiStatus">Checking...</span></p>
+                    <p><strong>API Documentation:</strong> <a href="http://127.0.0.1:8001/docs" target="_blank">Swagger UI</a></p>
+                    <p><strong>Alternative Docs:</strong> <a href="http://127.0.0.1:8001/redoc" target="_blank">ReDoc</a></p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Salt Production Forecast System v1.0.0</p>
+            <p>Powered by FastAPI, Machine Learning & OpenWeatherMap</p>
+            <p>© 2024 - All Rights Reserved</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
